@@ -42,15 +42,59 @@ group by keys
 order by count(*) desc
 ```
 
-|count|cardinality|keys|
-|---|---|---|
-|10800153                                                 |0          |[]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-|4354430                                                  |1          |["geo_loc_name"]                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-|506631                                                   |3          |["geo_loc_name","geographic location (latitude)","geographic location (longitude)"]                                                                                                                                                                                                                                                                                                                                                                                               |
-|266751                                                   |2          |["geo_loc_name","geographic location (region and locality)"]                                                                                                                                                                                                                                                                                                                                                                                                                      |
-|122121                                                   |2          |["geo_loc_name","physical_specimen_location"]                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-|39069                                                    |5          |["geo_loc_name","geographic location (depth)","geographic location (latitude)","geographic location (elevation)","geographic location (longitude)"]                                                                                                                                                                                                                                                                                                                               |
-|27052                                                    |4          |["geo_loc_name","geographic location (depth)","geographic location (latitude)","geographic location (longitude)"]                                                                                                                                                                                                                                                                                                                                                                 |
-|22157                                                    |4          |["geo_loc_name","geographic location (latitude)","geographic location (longitude)","geographic location (region and locality)"]                                                                                                                                                                                                                                                                                                                                                   |
-|22025                                                    |1          |["birth_location"]                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-|16192                                                    |3          |["geo_loc_name","exercise_location","physical_specimen_location"]                                                                                                                                                                                                                                                                                                                                                                                                                 |
+<table class="table table-bordered table-hover table-condensed">
+<thead><tr><th title="Field #1">count</th>
+<th title="Field #2">cardinality</th>
+<th title="Field #3">keys</th>
+</tr></thead>
+<tbody><tr>
+<td align="right">10800153</td>
+<td align="right">0</td>
+<td>[]</td>
+</tr>
+<tr>
+<td align="right">4354430</td>
+<td align="right">1</td>
+<td>[&quot;geo_loc_name&quot;]</td>
+</tr>
+<tr>
+<td align="right">506631</td>
+<td align="right">3</td>
+<td>[&quot;geo_loc_name&quot;,&quot;geographic location (latitude)&quot;,&quot;geographic location (longitude)&quot;]</td>
+</tr>
+<tr>
+<td align="right">266751</td>
+<td align="right">2</td>
+<td>[&quot;geo_loc_name&quot;,&quot;geographic location (region and locality)&quot;]</td>
+</tr>
+<tr>
+<td align="right">122121</td>
+<td align="right">2</td>
+<td>[&quot;geo_loc_name&quot;,&quot;physical_specimen_location&quot;]</td>
+</tr>
+<tr>
+<td align="right">39069</td>
+<td align="right">5</td>
+<td>[&quot;geo_loc_name&quot;,&quot;geographic location (depth)&quot;,&quot;geographic location (latitude)&quot;,&quot;geographic location (elevation)&quot;,&quot;geographic location (longitude)&quot;]</td>
+</tr>
+<tr>
+<td align="right">27052</td>
+<td align="right">4</td>
+<td>[&quot;geo_loc_name&quot;,&quot;geographic location (depth)&quot;,&quot;geographic location (latitude)&quot;,&quot;geographic location (longitude)&quot;]</td>
+</tr>
+<tr>
+<td align="right">22157</td>
+<td align="right">4</td>
+<td>[&quot;geo_loc_name&quot;,&quot;geographic location (latitude)&quot;,&quot;geographic location (longitude)&quot;,&quot;geographic location (region and locality)&quot;]</td>
+</tr>
+<tr>
+<td align="right">22025</td>
+<td align="right">1</td>
+<td>[&quot;birth_location&quot;]</td>
+</tr>
+<tr>
+<td align="right">16192</td>
+<td align="right">3</td>
+<td>[&quot;geo_loc_name&quot;,&quot;exercise_location&quot;,&quot;physical_specimen_location&quot;]</td>
+</tr>
+</tbody></table>
