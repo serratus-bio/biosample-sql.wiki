@@ -55,46 +55,46 @@ order by count(*) desc
 <tr>
 <td align="right">4354430</td>
 <td align="right">1</td>
-<td>[&quot;geo_loc_name&quot;]</td>
+<td>[geo_loc_name]</td>
 </tr>
 <tr>
 <td align="right">506631</td>
 <td align="right">3</td>
-<td>[&quot;geo_loc_name&quot;,&quot;geographic location (latitude)&quot;,&quot;geographic location (longitude)&quot;]</td>
+<td>[geo_loc_name,geographic location (latitude),geographic location (longitude)]</td>
 </tr>
 <tr>
 <td align="right">266751</td>
 <td align="right">2</td>
-<td>[&quot;geo_loc_name&quot;,&quot;geographic location (region and locality)&quot;]</td>
+<td>[geo_loc_name,geographic location (region and locality)]</td>
 </tr>
 <tr>
 <td align="right">122121</td>
 <td align="right">2</td>
-<td>[&quot;geo_loc_name&quot;,&quot;physical_specimen_location&quot;]</td>
+<td>[geo_loc_name,physical_specimen_location]</td>
 </tr>
 <tr>
 <td align="right">39069</td>
 <td align="right">5</td>
-<td>[&quot;geo_loc_name&quot;,&quot;geographic location (depth)&quot;,&quot;geographic location (latitude)&quot;,&quot;geographic location (elevation)&quot;,&quot;geographic location (longitude)&quot;]</td>
+<td>[geo_loc_name,geographic location (depth),geographic location (latitude),geographic location (elevation),geographic location (longitude)]</td>
 </tr>
 <tr>
 <td align="right">27052</td>
 <td align="right">4</td>
-<td>[&quot;geo_loc_name&quot;,&quot;geographic location (depth)&quot;,&quot;geographic location (latitude)&quot;,&quot;geographic location (longitude)&quot;]</td>
+<td>[geo_loc_name,geographic location (depth),geographic location (latitude),geographic location (longitude)]</td>
 </tr>
 <tr>
 <td align="right">22157</td>
 <td align="right">4</td>
-<td>[&quot;geo_loc_name&quot;,&quot;geographic location (latitude)&quot;,&quot;geographic location (longitude)&quot;,&quot;geographic location (region and locality)&quot;]</td>
+<td>[geo_loc_name,geographic location (latitude),geographic location (longitude),geographic location (region and locality)]</td>
 </tr>
 <tr>
 <td align="right">22025</td>
 <td align="right">1</td>
-<td>[&quot;birth_location&quot;]</td>
+<td>[birth_location]</td>
 </tr>
 <tr>
 <td align="right">16192</td>
 <td align="right">3</td>
-<td>[&quot;geo_loc_name&quot;,&quot;exercise_location&quot;,&quot;physical_specimen_location&quot;]</td>
+<td>[geo_loc_name,exercise_location,physical_specimen_location]</td>
 </tr>
 </tbody></table>
