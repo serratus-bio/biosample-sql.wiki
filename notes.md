@@ -102,5 +102,6 @@ aws s3 cp s3://serratus-public/notebook/210212_geo/victorlin/biosample_parse/bio
 - fix XML mismatch error in last batch
     - `start,end = 42497641724,42509614403`
 - geocoding
+- parse date
 
 - https://docs.google.com/spreadsheets/d/1xdru9qeaGpOV0cZ5pSiB3UjythSZyiQ0qVNq891US7w/edit#gid=1165157123
