@@ -26,11 +26,15 @@ some interesting queries:
 select x.count::decimal/y.count
 from (
     select count(*) from biosample2
-    where geo_coord_extracted is not null or geo_text_extracted is not null
+    where not (geo_coord_extracted is null and geo_text_extracted is null)
 ) x
 join (
     select count(*) from biosample2
 ) y on 1=1
+
+-- # biosamples to be geocoded
+select count(*) from biosample2
+where geo_coord_extracted is null and geo_text_extracted is not null
 
 -- distinct with counts
 select geo_text_extracted, count(*)
