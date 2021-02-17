@@ -1,5 +1,3 @@
-## Method
-
 In `biosample_set.xml.gz`, each biosample has a mix of potential coordinate and/or text attributes that provide geospatial context. The following describes a method to extract an optimal amount of geospatial data in the form of x/y coordinates.
 
 ### Search pattern
