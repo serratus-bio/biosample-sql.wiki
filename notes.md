@@ -23,8 +23,14 @@ some interesting queries:
 
 ```sql
 -- maximum potential coverage
-select count(*) from biosample2
-where geo_coord_extracted is not null or geo_text_extracted is not null
+select x.count::decimal/y.count
+from (
+    select count(*) from biosample2
+    where geo_coord_extracted is not null or geo_text_extracted is not null
+) x
+join (
+    select count(*) from biosample2
+) y on 1=1
 
 -- distinct with counts
 select geo_text_extracted, count(*)
