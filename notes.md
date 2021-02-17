@@ -22,18 +22,21 @@ ALTER TABLE biosample ADD PRIMARY KEY (biosample_id);
 some interesting queries:
 
 ```sql
-select count(*) from biosample
-where lat_lon is not null or geo_loc_name is not null
+-- maximum potential coverage
+select count(*) from biosample2
+where geo_coord_extracted is not null or geo_text_extracted is not null
 
-select count(distinct geo_loc_name) from biosample
+-- distinct with counts
+select geo_text_extracted, count(*)
+from biosample2
+group by geo_text_extracted
+order by count(*) desc
 
-select geo_loc_name, count(*) from biosample
-group by geo_loc_name
-limit 100
+-- count distinct - should be # rows of query above
+select count(distinct geo_text_extracted) from biosample2
 
 
 -- json stuff
-
 
 select count(*), cardinality(keys), keys
 from (
