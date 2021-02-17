@@ -24,7 +24,7 @@ Searching under [`harmonized_name`, `attribute_name`](https://github.com/serratu
         1. Check for existance of a digit in the value. If no digit is present, assume it is a null value provided as text (e.g. `missing`, `not available`, etc.). Continue to next potential attribute.
             1. Take the first value with a digit\*. Try extracting coordinates by regular expression.
     2. [If no coordinate values are taken] For each potential *text* attribute:
-        1. Take the first value \*.
+        1. Take the first value\*.
     3. If no values were extracted in steps above, then no geographic data can be associated with this biosample.
     4. Upload biosample entry to **SQL table 1**.
 2. **Reduce values of *text* attributes to a minimal set**. For each value in the set:
