@@ -8,7 +8,17 @@ potential_geo_text_keywords = {'location', 'geogra', 'geoloc', 'geo_loc'}
 
 Searching under [`harmonized_name`, `attribute_name`](https://github.com/serratus-bio/biosample-sql/blob/509331fdac971330ddbe0a6c6ac27566cd511cd1/src/worker/biosample.py#L21-L24).
 
-## Results
+## Getting useful text
+
+Using `geo_loc_name` if available isn't always a good idea:
+
+```json
+{"location": "Sayward_Estuary", "geo_loc_name": "USA: GAZ"}
+```
+
+Can combine different keys, but this may result in larger geocoding set
+
+## All potential attribute keys
 
 ```sql
 select count(*), cardinality(keys), keys
