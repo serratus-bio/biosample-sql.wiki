@@ -39,8 +39,10 @@ where geo_coord_extracted is null and geo_text_extracted is not null
 -- distinct with counts
 select geo_text_extracted, count(*)
 from biosample2
+where geo_text_extracted is not null
 group by geo_text_extracted
 order by count(*) desc
+limit 10000
 
 -- count distinct - should be # rows of query above
 select count(distinct geo_text_extracted) from biosample2
