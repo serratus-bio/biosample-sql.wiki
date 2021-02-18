@@ -105,6 +105,9 @@ aws s3 cp s3://serratus-public/notebook/210212_geo/victorlin/biosample_parse/bio
 
 - fix XML mismatch error in last batch
     - `start,end = 42497641724,42509614403`
+- geo text cleaning
+    - unicode
+    - check for country names or other keywords
 - geocoding
 - parse fuzzy dates (https://dateparser.readthedocs.io/en/latest/ ?)
 
