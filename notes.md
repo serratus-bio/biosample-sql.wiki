@@ -52,23 +52,23 @@ select count(distinct geo_text_extracted) from biosample2
 
 select count(*), cardinality(keys), keys
 from (
-	select array(select jsonb_object_keys(geo_text)) as keys
+	select array(select jsonb_object_keys(geo_text_all)) as keys
 	from biosample3
 ) as subquery
 group by keys
 order by count(*) desc
 
 -- keys
-select *, jsonb_object_keys(geo_coord) from biosample2
+select *, jsonb_object_keys(geo_coord_all) from biosample2
 
 -- specific key
 select * from biosample2
-where geo_coord->>'lat_lon' is not null
+where geo_coord_all->>'lat_lon' is not null
 
 -- keys filtered by count (cardinality)
-select geo_text
+select geo_text_all
 from (
-	select geo_text, array(select jsonb_object_keys(geo_text)) as keys
+	select geo_text_all, array(select jsonb_object_keys(geo_text_all)) as keys
 	from biosample4
 ) as subquery
 where cardinality(keys) > 3
@@ -78,7 +78,7 @@ limit 100
 SELECT
   geo_coord_key, count(*)
 FROM (
-  SELECT jsonb_object_keys(geo_coord) AS geo_coord_key
+  SELECT jsonb_object_keys(geo_coord_all) AS geo_coord_key
   FROM biosample2
 ) AS subquery
 GROUP BY
