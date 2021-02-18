@@ -2,11 +2,12 @@ In `biosample_set.xml.gz`, each biosample has a mix of potential coordinate and/
 
 ### Search pattern
 
-[keywords](https://github.com/serratus-bio/biosample-sql/blob/d4e983d1de229c9d333e91d0a6cb89fce393323d/src/worker/biosample_parse_config.py#L4-L5):
+[[source](https://github.com/serratus-bio/biosample-sql/blob/d4e983d1de229c9d333e91d0a6cb89fce393323d/src/worker/biosample_parse_config.py)]
 
 ```py
 potential_geo_coord_keywords = {'latitude', 'longitude', '_lat', '_lon', 'lat_', 'lon_'}
 potential_geo_text_keywords = {'location', 'geogra', 'geoloc', 'geo_loc'}
+null_text_values = ['null', 'missing', 'na', ... ]
 ```
 
 Searching under [`harmonized_name`, `attribute_name`](https://github.com/serratus-bio/biosample-sql/blob/509331fdac971330ddbe0a6c6ac27566cd511cd1/src/worker/biosample.py#L21-L24).
@@ -21,10 +22,11 @@ Searching under [`harmonized_name`, `attribute_name`](https://github.com/serratu
 
 1. **Extract from raw data**. For each biosample:
     1. For each potential **coordinate** attribute:
-        1. Check for existance of a digit in the value. If no digit is present, assume it is a null value provided as text (e.g. `missing`, `not available`, etc.). Continue to next potential attribute.
+        1. Check for existance of a digit in the value. If no digit is present, no coordinates can be extracted. Continue to next potential attribute.
             1. Take the first value with a digit\*. Try extracting coordinates by regular expression.
     2. [If no coordinate values are taken] For each potential *text* attribute:
-        1. Take the first value\*.
+        1. Convert text value to lowercase and remove null-encoding substrings.
+        2. Take the first non-empty value\*.
     3. If no values were extracted in steps above, then no geographic data can be associated with this biosample.
     4. Upload biosample entry to **SQL table 1**.
 2. **Reduce values of *text* attributes to a minimal set**. For each value in the set:
