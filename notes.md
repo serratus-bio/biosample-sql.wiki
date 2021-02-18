@@ -16,6 +16,7 @@ aws rds modify-current-db-cluster-capacity \
 ## SQL
 
 - biosample4: implemented simple text cleaning
+- biosample5: implemented key exclusions
 
 ```sql
 ALTER TABLE biosample ADD PRIMARY KEY (biosample_id);
