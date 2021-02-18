@@ -18,6 +18,7 @@ aws rds modify-current-db-cluster-capacity \
 - biosample4: implemented simple text cleaning
 - biosample5: implemented key exclusions
 - biosample6: add "lab", "restricted access" exclusions
+- biosample2: add testing for exclusions which caught some false positives/negatives
 
 ```sql
 ALTER TABLE biosample ADD PRIMARY KEY (biosample_id);
