@@ -86,6 +86,30 @@ GROUP BY
 ORDER BY COUNT(*) DESC
 ```
 
+## curation of manual key exclusion list
+
+1. get key counts
+
+    ```sql
+    SELECT
+    geo_coord_key, count(*)
+    FROM (
+    SELECT jsonb_object_keys(geo_text_all) AS geo_coord_key
+    FROM biosample4
+    ) AS subquery
+    GROUP BY
+    geo_coord_key
+    ORDER BY COUNT(*) DESC
+    ```
+
+2. go through and validate false positives
+
+    ```sql
+    select * from biosample4
+    where geo_text_all::text like '%tumour%'
+    limit 1000
+    ```
+
 ## shell stuff
 
 ```sh
