@@ -23,9 +23,8 @@ alter table biosample3 add primary key (biosample_id);
 
 ## SQL
 
-- biosample6: add "lab", "restricted access" exclusions
 - biosample2: add testing for exclusions which caught some false positives/negatives
-- biosample3: https://github.com/serratus-bio/biosample-sql/pull/3/commits/21ed7a956778b706c02b2f7a4a0c9e263dc2b630
+- biosample3: [artem's rules](https://github.com/serratus-bio/biosample-sql/pull/3/commits/21ed7a956778b706c02b2f7a4a0c9e263dc2b630)
 - biosample4: disable exclusion rules (show all FPs)
 - biosample5: add `attributes` column
 
