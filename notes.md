@@ -5,12 +5,20 @@
 
 ## Aurora
 
-pre-upload:
+upload steps:
+
 ```
 aws rds modify-current-db-cluster-capacity \
 --db-cluster-identifier serratus-aurora \
 --capacity 32 \
 --seconds-before-timeout 10
+
+aws rds describe-db-clusters --db-cluster-identifier serratus-aurora | grep Capacity
+```
+
+```sql
+truncate biosample3
+alter table biosample3 add primary key (biosample_id);
 ```
 
 ## SQL
@@ -19,10 +27,8 @@ aws rds modify-current-db-cluster-capacity \
 - biosample5: implemented key exclusions
 - biosample6: add "lab", "restricted access" exclusions
 - biosample2: add testing for exclusions which caught some false positives/negatives
-
-```sql
-ALTER TABLE biosample ADD PRIMARY KEY (biosample_id);
-```
+- biosample3: https://github.com/serratus-bio/biosample-sql/pull/3/commits/21ed7a956778b706c02b2f7a4a0c9e263dc2b630
+- biosample4: disable exclusion rules (show all FPs)
 
 some interesting queries:
 
