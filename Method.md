@@ -16,7 +16,7 @@ Searching under [`harmonized_name`, `attribute_name`](https://github.com/serratu
 
 1. `biosample -> coordinate_x/y(nullable), geo_text(nullable)`
 2. `geo_text -> coordinate_x/y`
-3. `biosample -> coordinate_x/y`
+3. `biosample -> coordinate_x/y, geocoded_text(nullable)`
 
 ### Steps
 
@@ -27,14 +27,14 @@ Searching under [`harmonized_name`, `attribute_name`](https://github.com/serratu
     2. [If no coordinate values are taken] For each potential *text* attribute:
         1. Convert text value to lowercase and remove null-encoding substrings.
         2. Take the first non-empty value\*.
-    3. If no values were extracted in steps above, then no geographic data can be associated with this biosample.
+    3. If no values were extracted in steps above, then no geospatial data can be associated with this biosample.
     4. Upload biosample entry to **SQL table 1**.
 2. **Reduce values of *text* attributes to a minimal set**. For each value in the set:
     1. Geocode with *Amazon Location Service*. This returns a list of potential coordinates. Take the first result.
     2. Upload entry to **SQL table 2**.
-3. **Apply geocoding to applicable biosamples**. For each biosample in the first SQL table that is missing coordinates but has text:
-    1. Lookup coordinates in **SQL table 2**.
-    2. Upload biosample entry to **SQL table 3**.
+3. **Apply geocoding to applicable biosamples**. For each biosample in the first SQL table that has geospatial data extracted:
+    1. If data is a text value, lookup coordinates in **SQL table 2** and set `geocoded_text` to text value.
+    3. Upload biosample entry to **SQL table 3**.
 
 \* No method of determining precedence has been established. Taking the first result is the most naive way to get a value.
 
