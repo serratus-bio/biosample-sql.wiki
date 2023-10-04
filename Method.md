@@ -12,8 +12,8 @@ BioSample attributes are not standard, so a search must be done to (1) find pote
 
 ### Steps
 
-1. **Extract from raw data**. For each biosample:
-    1. For each potential **coordinate** attribute:
+1. ([src](https://github.com/serratus-bio/biosample-sql/blob/1798183a286c0a2dd2bc039c06ac598c56c281cd/src/extract_attributes/worker/biosample_parse_functions.py#L31-L40)) **Extract from raw data**. For each biosample:
+    1. ([src](https://github.com/serratus-bio/biosample-sql/blob/1798183a286c0a2dd2bc039c06ac598c56c281cd/src/extract_attributes/worker/coordinate_parse.py)) For each potential **coordinate** attribute:
         1. Check for existance of a digit in the value. If no digit is present, no coordinates can be extracted. Continue to next potential attribute.
             1. Take the first value with a digit\*. Try extracting coordinates by regular expression.
     2. [If no coordinate values are taken] For each potential **text** attribute:
@@ -22,7 +22,7 @@ BioSample attributes are not standard, so a search must be done to (1) find pote
     3. If no values were extracted in steps above, then no geospatial data can be associated with this biosample.
     4. Upload biosample entry to **SQL table 1**.
 2. **Reduce values of *text* attributes to a minimal set**. For each value in the set:
-    1. Geocode with *Amazon Location Service*. This returns a list of potential coordinates. Take the first result.
+    1. ([src](https://github.com/serratus-bio/biosample-sql/blob/1798183a286c0a2dd2bc039c06ac598c56c281cd/src/geocode/convert.py)) Geocode with *Amazon Location Service*. This returns a list of potential coordinates. Take the first result.
     2. Upload entry to **SQL table 2**.
 3. **Apply geocoding to applicable biosamples**. For each biosample in the first SQL table that has geospatial data extracted:
     1. If data is a text value, lookup coordinates in **SQL table 2** and set `geocoded_text` to text value.
