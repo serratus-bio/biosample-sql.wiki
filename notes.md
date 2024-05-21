@@ -1,7 +1,18 @@
 ## Lambda setup
 
-- run `create-layer.sh` on AWS CloudShell
-    - [wrote a blog post about this](https://victorl.in/aws-lambda-layer-cloudshell/)
+The contents of this repo are tailored for usage via AWS Lambda.
+
+1. Set up the AWS Lambda functions
+
+        bash src/extract_attributes/lambda-init.sh
+
+2. Create the layers (environments) necessary to run the code
+
+        bash src/extract_attributes/create-layer.sh
+
+3. Upload the code to the functions
+
+        bash src/extract_attributes/deploy.sh
 
 ## Aurora
 
